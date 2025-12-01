@@ -1,0 +1,24 @@
+{
+  "name": "flask_app",
+  "type": "app",
+  "image": "python:3.11",
+  "command": "python3 app.py",
+  "workdir": "/app",
+  "ports": [
+    {
+      "internal": 8090,
+      "external": 8090
+    }
+  ],
+  "volumes": [
+    {
+      "host": "/home/chag/produccion/python/sat/articulo69b",
+      "container": "/app"
+    }
+  ],
+  "env": {
+    "FLASK_ENV": "production",
+    "PORT": "8090"
+  },
+  "restart_policy": "always"
+}
